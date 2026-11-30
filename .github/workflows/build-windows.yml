@@ -1,0 +1,46 @@
+name: Build ZUTSUKI for Windows
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export-windows:
+    name: Export Windows x86_64
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.2.2 and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.2.2
+          use-dotnet: false
+          include-templates: true
+
+      - name: Verify project
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Windows build
+        run: |
+          mkdir -p build/windows
+          godot --headless --path . --export-release "Windows Desktop" build/windows/ZUTSUKI.exe
+
+      - name: Package Windows game
+        run: |
+          cd build/windows
+          zip -r ../../ZUTSUKI-Windows-x86_64.zip .
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZUTSUKI-Windows-x86_64
+          path: ZUTSUKI-Windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 30
