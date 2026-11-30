@@ -1,14 +1,29 @@
-SAMURAI BONK'S ADVENTURE: ROAD TO THE CASTLE
-ZUTSUKI! Godot 4 Windows prototype, three connected playable levels.
+# SAMURAI BONK'S ADVENTURE: ROAD TO THE CASTLE
 
-IMPORT: Open Godot 4 Standard, Import project.godot, press F5.
-CONTROLS: WASD/Arrows movement, Space headbutt, Shift dash, F1 developer menu, R restart.
+ZUTSUKI! Godot 4 prototype with three connected playable districts.
 
-LEVEL 1 (0-160m): Bamboo Downhill. Three active mystery doors in each wall. Correct gate glows.
-LEVEL 2 (160-320m): Guard Gauntlet. Five mystery doors per wall; moving giant guards.
-LEVEL 3 (320-477m): Castle Chaos. More guards, secret side walls, golden kabuto finish.
+## Import and play
+1. Install Godot 4.2.2 Standard.
+2. Import `project.godot`.
+3. Press F5.
 
-FEATURES: Bonk combos and score, mystery doors, guard weak spot, 20m secret shortcuts, Kabuto victory confetti, Waradaruma, saved developer settings and best time.
-DEFAULTS: speed 12, camera 20, Daruma 1, leaves 85, door glow on.
+## Controls
+- WASD / Arrow keys: movement
+- Space: headbutt
+- Shift: dash
+- F1: developer menu
+- R: restart
 
-IMPORTANT: This is a procedural Godot prototype. Samurai is currently a 2D image billboard. Full 3D rigged models, sound, and detailed scenery require separate assets and implementation. Not fully playtested in Godot.
+## Course
+- Level 1 (0-160m): Bamboo Downhill, three active mystery doors in each wall.
+- Level 2 (160-320m): Guard Gauntlet, five mystery doors per wall and moving giant guards.
+- Level 3 (320-477m): Castle Chaos, more guards, secret side walls and golden kabuto finish.
+
+## Features
+Bonk combos and score, mystery doors, guard weak spots, 20m secret shortcuts, kabuto victory confetti, Waradaruma, saved developer settings and best time.
+
+## Windows build
+The repository includes a Windows Desktop x86_64 export preset and a GitHub Actions workflow. Push to `main` or run the workflow manually from the GitHub Actions tab. Download the resulting `ZUTSUKI-Windows-x86_64` artifact from that workflow run.
+
+## Prototype notes
+This is a procedural Godot prototype. The samurai currently uses a 2D billboard image in the 3D scene, with a procedural placeholder if the artwork is missing. Fully rigged 3D models, audio, and detailed final scenery require additional assets and implementation. Test the exported build before distributing it.
